@@ -1,22 +1,22 @@
 import React from 'react';
+import {useHandle} from '../../../App';
 
 const Navigation = ({user, setPage}) => {
+    const onHome = useHandle(() => setPage('index'))
+    const onUsers = useHandle(() => setPage('users'))
+    const onWritePost = useHandle(() => setPage('writePost'))
+
     return (
         <nav>
             <ul>
                 <li>
-                    <a href="" onClick={(event) => {
-                        event.preventDefault()
-                    }}>Home</a>
+                    <a href="" onClick={onHome}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li><a href="" onClick={onUsers}>Users</a></li>
                 {user
                     ?
                     <li>
-                        <a href="" onClick={(event)=>{
-                            event.preventDefault()
-                            setPage('writePost')
-                        }}>
+                        <a href="" onClick={onWritePost}>
                             Write Post
                         </a>
                     </li>
