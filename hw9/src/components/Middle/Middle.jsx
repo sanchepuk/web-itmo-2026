@@ -1,11 +1,11 @@
 import React, {useMemo} from 'react';
 import Aside from "./Aside/Aside";
 
-const Middle = ({posts, page}) => {
+const Middle = ({posts, page, openPost}) => {
 
     const aside = useMemo(() => {
-        return (<Aside posts={posts}/>)
-    }, [posts])
+        return (<Aside posts={posts} openPost={openPost}/>)
+    }, [posts, openPost])
 
     return (
         <div className="middle">

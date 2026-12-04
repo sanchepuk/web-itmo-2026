@@ -1,4 +1,5 @@
 import React, {useRef, useState} from 'react';
+import {useHandle} from '../../../../App';
 
 const WritePost = ({setPage, createPost}) => {
 
@@ -6,8 +7,7 @@ const WritePost = ({setPage, createPost}) => {
     const textInputRef = useRef(null)
     const [error, setError] = useState('')
 
-    const handleSubmit = (event) => {
-        event.preventDefault()
+    const handleSubmit = () => {
         const title = titleInputRef.current.value
         const text = textInputRef.current.value
         if (title.trim().length === 0 || text.trim().length === 0) {
@@ -25,7 +25,7 @@ const WritePost = ({setPage, createPost}) => {
         <div className="form">
             <div className="header">Write Post</div>
             <div className="body">
-                <form method="post" action="" onSubmit={handleSubmit}>
+                <form method="post" action="" onSubmit={useHandle(handleSubmit)}>
                     <input type="hidden" name="action" value="writePost"/>
                     <div className="field">
                         <div className="name">

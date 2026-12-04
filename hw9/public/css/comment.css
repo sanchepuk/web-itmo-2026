@@ -1,0 +1,32 @@
+main article .body,
+.comment .text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comments h2 {
+    color: var(--caption-color);
+    font-size: 1.25rem;
+}
+
+.comment {
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 0;
+}
+
+.comment .information {
+    color: var(--caption-color);
+    margin-bottom: 0.5rem;
+}
+
+.comments {
+    margin-bottom: 1.5rem;
+}
+
+.post .form .field .value {
+    width: 100%;
+}
+
+.post .form .field textarea {
+    box-sizing: border-box;
+}

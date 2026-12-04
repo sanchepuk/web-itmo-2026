@@ -1,4 +1,5 @@
 export const data = {
+    comments: [],
     posts: [
         {
             id: 1,

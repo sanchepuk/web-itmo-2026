@@ -1,6 +1,9 @@
 import React from 'react';
+import {useHandle} from '../../../../App';
 
-const Section = ({post}) => {
+const Section = ({post, openPost}) => {
+    const onViewAll = useHandle(() => openPost(post.id))
+
     return (
         <section>
             <div className="header">
@@ -10,7 +13,7 @@ const Section = ({post}) => {
                 {post.text}
             </div>
             <div className="footer">
-                <a href="#">View all</a>
+                <a href="#" onClick={onViewAll}>View all</a>
             </div>
         </section>
     );
